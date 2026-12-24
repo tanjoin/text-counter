@@ -1,6 +1,6 @@
 import "./css/style.css";
 import { htmlInformation, setupInformation, updateInformation, updateIgnoreNewline as updateIgnoreNewline } from "./information.js";
-import { setupTextManager, updateTextManager } from "./text-manager.js";
+import { htmlTextTabs, setupTextManager, updateTextManager } from "./text-manager.js";
 import { htmlLineNavigation, setupLineNavigation, updateLineNavigation, updateLineNavigationWithMessage } from "./line-navigation.js";
 import { htmlDataIO, setupDataIO, updateFileStatus } from "./button/data-io.js";
 import { htmlJsonManager, setupJsonManager } from "./button/json-manager.js";
@@ -27,6 +27,7 @@ document.querySelector("#app").innerHTML = `
     ${htmlJekyllPage()}
   </div>
   ${htmlInformation()}
+  ${htmlTextTabs()}
   <div id="editor-container">
     <textarea id="editor"></textarea>
     <textarea id="dummy-editor" readonly></textarea>
@@ -62,6 +63,12 @@ function changeFileStatus(fileName) {
   updateFileStatus(fileName);
 }
 
+function changeActiveTab(value) {
+  editorElement.value = value;
+  updateLineNavigation(editorElement);
+  updateInformation(editorElement);
+}
+
 function showError(error) {
   updateLineNavigationWithMessage(editorElement, mazentaColorHtml(error));
 }
@@ -89,7 +96,7 @@ function loadImage(file) {
   updateImageViewer(file);
 }
 
-setupTextManager(editorElement, changeEditorValue);
+setupTextManager(editorElement, changeActiveTab);
 setupInformation(editorElement, isIgnoreNewline());
 setupLineNavigation(editorElement);
 setupDataIO(editorElement, changeEditorValue, loadImage);
