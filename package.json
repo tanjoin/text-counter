@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "vite": "^8.3.3"
+    "vite": "^8.4.5"
   },
   "repository": {
     "type": "git",
@@ -20,5 +20,8 @@
   "bugs": {
     "url": "https://github.com/tanjoin/text-counter/issues"
   },
-  "homepage": "https://github.com/tanjoin/text-counter#readme"
+  "homepage": "https://github.com/tanjoin/text-counter#readme",
+  "allowScripts": {
+    "fsevents@2.3.3": true
+  }
 }
