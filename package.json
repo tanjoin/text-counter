@@ -2,7 +2,7 @@
   "name": "text-counter",
   "description": "文字数をカウントする",
   "private": true,
-  "version": "2025.3.9",
+  "version": "2026.12.24",
   "type": "module",
   "scripts": {
     "dev": "vite",
